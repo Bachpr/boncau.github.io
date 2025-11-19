@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Happy International Men's Day - Bảo Hân và Minh 🎉</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas cho hiệu ứng 3D -->
+    <canvas id="canvas3d"></canvas>
+    
+    <!-- Particles nền -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Spotlight effect -->
+    <div class="spotlight"></div>
+    
+    <!-- Matrix Rain Effect -->
+    <canvas id="matrixCanvas"></canvas>
+    
+    <!-- Floating Bubbles -->
+    <div class="bubbles-container" id="bubblesContainer"></div>
+    
+    <!-- Sound Toggle -->
+    <button class="sound-toggle" id="soundToggle">🔊</button>
+    
+    <!-- Theme Switcher -->
+    <div class="theme-switcher" id="themeSwitcher">
+        <button class="theme-btn" data-theme="purple">🟣</button>
+        <button class="theme-btn" data-theme="blue">🔵</button>
+        <button class="theme-btn" data-theme="red">🔴</button>
+        <button class="theme-btn" data-theme="green">🟢</button>
+        <button class="theme-btn" data-theme="gold">🟡</button>
+    </div>
+    
+    <!-- Combo Counter -->
+    <div class="combo-counter" id="comboCounter">
+        <div class="combo-text">COMBO</div>
+        <div class="combo-number">0</div>
+    </div>
+    
+    <div class="container">
+        <!-- Intro Screen -->
+        <div class="intro-screen" id="introScreen">
+            <div class="intro-content">
+                <h1 class="glitch" data-text="19/11/2025">19/11/2025</h1>
+                <p class="typewriter">Đang tải trải nghiệm đặc biệt...</p>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <button class="start-btn" id="startBtn">BẮT ĐẦU TRẢI NGHIỆM</button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <!-- Hero Section với 3D Text -->
+            <section class="hero-section">
+                <div class="hero-3d">
+                    <h1 class="title-3d">
+                        <span class="letter" data-letter="C">C</span>
+                        <span class="letter" data-letter="H">H</span>
+                        <span class="letter" data-letter="Ú">Ú</span>
+                        <span class="letter" data-letter="C">C</span>
+                        <span class="letter" data-letter=" "> </span>
+                        <span class="letter" data-letter="M">M</span>
+                        <span class="letter" data-letter="Ừ">Ừ</span>
+                        <span class="letter" data-letter="N">N</span>
+                        <span class="letter" data-letter="G">G</span>
+                    </h1>
+                </div>
+                <div class="hero-name">
+                    <span class="name-badge">BẢO HÂN & MINH</span>
+                    <div class="crown">👑</div>
+                </div>
+                <p class="hero-subtitle">International Men's Day • 19/11/2025</p>
+            </section>
+            
+            <!-- Achievement Unlocked -->
+            <div class="achievement" id="achievement">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-text">
+                    <div class="achievement-title">THÀNH TỰU MỚI!</div>
+                    <div class="achievement-desc">Bảo Hân & Minh - Huyền Thoại Được Tôn Vinh</div>
+                </div>
+            </div>
+            
+            <!-- Interactive Card Section -->
+            <section class="card-section">
+                <div class="card-3d" id="card3d">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-glow"></div>
+                            <h2>💪 SỨC MẠNH</h2>
+                            <p>Không nằm ở cơ bắp</p>
+                            <p class="card-hint">Hover để khám phá</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="wisdom-text">
+                                "Sức mạnh thực sự nằm ở trái tim dũng cảm,<br>
+                                ở tinh thần không bao giờ bỏ cuộc,<br>
+                                và ở khả năng đứng dậy sau mỗi lần vấp ngã."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-3d" id="card3d2">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-glow"></div>
+                            <h2>🎯 QUYẾT TÂM</h2>
+                            <p>Chìa khóa thành công</p>
+                            <p class="card-hint">Hover để khám phá</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="wisdom-text">
+                                "Người đàn ông thành công không phải<br>
+                                là người không bao giờ thất bại,<br>
+                                mà là người không bao giờ từ bỏ ước mơ."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-3d" id="card3d3">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-glow"></div>
+                            <h2>⭐ PHONG CÁCH</h2>
+                            <p>Là chính mình</p>
+                            <p class="card-hint">Hover để khám phá</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="wisdom-text">
+                                "Đàn ông đích thực không cần chứng minh,<br>
+                                chỉ cần sống đúng với bản thân<br>
+                                và tỏa sáng theo cách riêng của mình."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Timeline Section -->
+            <section class="timeline-section">
+                <h2 class="section-title">HÀNH TRÌNH CỦA NGƯỜI CHIẾN BINH</h2>
+                <div class="timeline">
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-icon">🌱</div>
+                        <div class="timeline-content">
+                            <h3>Khởi Đầu</h3>
+                            <p>Mỗi hành trình vĩ đại đều bắt đầu từ một bước đi nhỏ</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-icon">💪</div>
+                        <div class="timeline-content">
+                            <h3>Thử Thách</h3>
+                            <p>Khó khăn tôi luyện con người, tạo nên sức mạnh</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-icon">🏆</div>
+                        <div class="timeline-content">
+                            <h3>Thành Công</h3>
+                            <p>Vinh quang thuộc về những người không bao giờ từ bỏ</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-icon">👑</div>
+                        <div class="timeline-content">
+                            <h3>Huyền Thoại</h3>
+                            <p>Bảo Hân & Minh - Những người viết nên câu chuyện của chính mình</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Stats Counter -->
+            <section class="stats-section">
+                <h2 class="section-title">THỐNG KÊ HUYỀN THOẠI</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💪</div>
+                        <div class="stat-number" data-target="100">0</div>
+                        <div class="stat-label">% Sức Mạnh</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-number" data-target="365">0</div>
+                        <div class="stat-label">Ngày Nỗ Lực</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-number" data-target="999">0</div>
+                        <div class="stat-label">Thành Tựu</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-number" data-target="1000">0</div>
+                        <div class="stat-label">% Tỏa Sáng</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Interactive Wheel -->
+            <section class="wheel-section">
+                <h2 class="section-title">VÒNG QUAY MAY MẮN</h2>
+                <div class="wheel-container">
+                    <canvas id="wheelCanvas" width="400" height="400"></canvas>
+                    <button class="spin-btn" id="spinBtn">QUAY NGAY!</button>
+                    <div class="wheel-result" id="wheelResult"></div>
+                </div>
+            </section>
+            
+            <!-- Interactive Message -->
+            <section class="message-section">
+                <div class="message-box" id="messageBox">
+                    <div class="message-header">
+                        <span class="message-icon">✉️</span>
+                        <h3>Lời Nhắn Đặc Biệt</h3>
+                    </div>
+                    <div class="message-body">
+                        <p class="message-text">
+                            Chúc mừng ngày 19/11 - Ngày Quốc tế Nam giới!<br><br>
+                            
+                            Gửi đến <strong>Bảo Hân & Minh</strong> - những người đàn ông tuyệt vời:<br><br>
+                            
+                            🌟 Hãy luôn tự hào về con người mình<br>
+                            💪 Tiếp tục mạnh mẽ vượt qua mọi thử thách<br>
+                            🎯 Theo đuổi ước mơ với quyết tâm không ngừng<br>
+                            ⭐ Tỏa sáng theo cách riêng của bạn<br>
+                            🏆 Thành công sẽ đến với những người kiên trì<br><br>
+                            
+                            Chúc bạn một ngày thật ý nghĩa và đầy năng lượng tích cực!
+                        </p>
+                    </div>
+                    <button class="celebrate-btn" id="celebrateBtn">🎉 CELEBRATE! 🎉</button>
+                </div>
+            </section>
+            
+            <!-- 3D Cube Showcase -->
+            <section class="cube-section">
+                <h2 class="section-title">3D POWER CUBE</h2>
+                <div class="cube-container">
+                    <div class="cube" id="powerCube">
+                        <div class="cube-face front">💪<br>STRENGTH</div>
+                        <div class="cube-face back">🎯<br>FOCUS</div>
+                        <div class="cube-face right">🏆<br>SUCCESS</div>
+                        <div class="cube-face left">⭐<br>SHINE</div>
+                        <div class="cube-face top">👑<br>LEGEND</div>
+                        <div class="cube-face bottom">🔥<br>PASSION</div>
+                    </div>
+                </div>
+                <div class="cube-controls">
+                    <button class="cube-btn" data-axis="x">Xoay X</button>
+                    <button class="cube-btn" data-axis="y">Xoay Y</button>
+                    <button class="cube-btn" data-axis="z">Xoay Z</button>
+                    <button class="cube-btn" id="autoRotate">Auto Rotate</button>
+                </div>
+            </section>
+            
+            <!-- Interactive Quiz -->
+            <section class="quiz-section">
+                <h2 class="section-title">THÁCH THỨC TRÍ TUỆ</h2>
+                <div class="quiz-container" id="quizContainer">
+                    <div class="quiz-question" id="quizQuestion"></div>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <div class="quiz-score">Điểm: <span id="quizScore">0</span></div>
+                    <button class="quiz-next" id="quizNext">Câu Tiếp Theo</button>
+                </div>
+            </section>
+            
+            <!-- Typing Game -->
+            <section class="typing-section">
+                <h2 class="section-title">GAME ĐÁNH MÁY TỐC ĐỘ</h2>
+                <div class="typing-container">
+                    <div class="typing-text" id="typingText">Bảo Hân & Minh là những huyền thoại!</div>
+                    <input type="text" class="typing-input" id="typingInput" placeholder="Gõ nhanh đi...">
+                    <div class="typing-stats">
+                        <div>Thời gian: <span id="typingTime">0</span>s</div>
+                        <div>WPM: <span id="typingWPM">0</span></div>
+                        <div>Độ chính xác: <span id="typingAccuracy">100</span>%</div>
+                    </div>
+                    <button class="typing-start" id="typingStart">Bắt Đầu</button>
+                </div>
+            </section>
+            
+            <!-- Memory Card Game -->
+            <section class="memory-section">
+                <h2 class="section-title">TRÒ CHƠI TRÍ NHỚ</h2>
+                <div class="memory-container">
+                    <div class="memory-grid" id="memoryGrid"></div>
+                    <div class="memory-stats">
+                        <div>Lượt: <span id="memoryMoves">0</span></div>
+                        <div>Cặp tìm được: <span id="memoryPairs">0</span>/8</div>
+                    </div>
+                    <button class="memory-reset" id="memoryReset">Chơi Lại</button>
+                </div>
+            </section>
+            
+            <!-- Virtual Fireworks Launcher -->
+            <section class="launcher-section">
+                <h2 class="section-title">BẮN PHÁO HOA</h2>
+                <canvas id="fireworksCanvas" class="fireworks-canvas"></canvas>
+                <div class="launcher-controls">
+                    <button class="launcher-btn" data-type="single">Đơn</button>
+                    <button class="launcher-btn" data-type="burst">Nổ</button>
+                    <button class="launcher-btn" data-type="cascade">Thác</button>
+                    <button class="launcher-btn" data-type="finale">Finale</button>
+                </div>
+            </section>
+            
+            <!-- Photo Gallery -->
+            <section class="gallery-section">
+                <h2 class="section-title">GALLERY OF LEGENDS</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <div class="gallery-overlay">
+                            <div class="gallery-icon">💪</div>
+                            <p>Sức Mạnh</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <div class="gallery-overlay">
+                            <div class="gallery-icon">🎯</div>
+                            <p>Quyết Tâm</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <div class="gallery-overlay">
+                            <div class="gallery-icon">🏆</div>
+                            <p>Thành Công</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <div class="gallery-overlay">
+                            <div class="gallery-icon">⭐</div>
+                            <p>Tỏa Sáng</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                        <div class="gallery-overlay">
+                            <div class="gallery-icon">🔥</div>
+                            <p>Đam Mê</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" style="background: linear-gradient(135deg, #30cfd0, #330867);">
+                        <div class="gallery-overlay">
+                            <div class="gallery-icon">👑</div>
+                            <p>Huyền Thoại</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- AI Chat Bot -->
+            <section class="chatbot-section">
+                <h2 class="section-title">TRỢ LÝ ẢO BẢO HÂN & MINH AI</h2>
+                <div class="chatbot-container">
+                    <div class="chatbot-messages" id="chatMessages"></div>
+                    <div class="chatbot-input-area">
+                        <input type="text" class="chatbot-input" id="chatInput" placeholder="Hỏi gì đi...">
+                        <button class="chatbot-send" id="chatSend">📤</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Snake Game -->
+            <section class="snake-section">
+                <h2 class="section-title">GAME RẮN SĂN MỒI</h2>
+                <div class="snake-container">
+                    <canvas id="snakeCanvas" width="400" height="400"></canvas>
+                    <div class="snake-controls">
+                        <div class="snake-score">Điểm: <span id="snakeScore">0</span></div>
+                        <button class="snake-start" id="snakeStart">Bắt Đầu</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Music Visualizer -->
+            <section class="visualizer-section">
+                <h2 class="section-title">MUSIC VISUALIZER</h2>
+                <canvas id="visualizerCanvas" class="visualizer-canvas"></canvas>
+                <div class="visualizer-controls">
+                    <button class="visualizer-btn" id="startVisualizer">🎵 Bật Nhạc</button>
+                    <input type="range" id="volumeControl" min="0" max="100" value="50">
+                </div>
+            </section>
+            
+            <!-- Countdown Timer -->
+            <section class="countdown-section">
+                <h2 class="section-title">ĐẾM NGƯỢC ĐẾN THÀNH CÔNG</h2>
+                <div class="countdown-container">
+                    <div class="countdown-display">
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="countDays">365</div>
+                            <div class="countdown-label">Ngày</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="countHours">24</div>
+                            <div class="countdown-label">Giờ</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="countMinutes">60</div>
+                            <div class="countdown-label">Phút</div>
+                        </div>
+                        <div class="countdown-item">
+                            <div class="countdown-number" id="countSeconds">60</div>
+                            <div class="countdown-label">Giây</div>
+                        </div>
+                    </div>
+                    <input type="datetime-local" id="countdownDate" class="countdown-input">
+                    <button class="countdown-set" id="setCountdown">Đặt Mục Tiêu</button>
+                </div>
+            </section>
+            
+            <!-- Virtual Pet -->
+            <section class="pet-section">
+                <h2 class="section-title">THÚ CƯNG ẢO - DRAGON BẢO HÂN & MINH</h2>
+                <div class="pet-container">
+                    <div class="pet-display">
+                        <div class="pet-character" id="petCharacter">🐉</div>
+                        <div class="pet-mood" id="petMood">😊</div>
+                    </div>
+                    <div class="pet-stats">
+                        <div class="pet-stat">
+                            <span>Đói:</span>
+                            <div class="pet-bar"><div class="pet-bar-fill" id="hungerBar"></div></div>
+                        </div>
+                        <div class="pet-stat">
+                            <span>Vui:</span>
+                            <div class="pet-bar"><div class="pet-bar-fill" id="happyBar"></div></div>
+                        </div>
+                        <div class="pet-stat">
+                            <span>Năng lượng:</span>
+                            <div class="pet-bar"><div class="pet-bar-fill" id="energyBar"></div></div>
+                        </div>
+                    </div>
+                    <div class="pet-actions">
+                        <button class="pet-btn" data-action="feed">🍖 Cho Ăn</button>
+                        <button class="pet-btn" data-action="play">🎮 Chơi</button>
+                        <button class="pet-btn" data-action="sleep">😴 Ngủ</button>
+                        <button class="pet-btn" data-action="train">💪 Luyện Tập</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Fireworks Container -->
+            <div class="fireworks-container" id="fireworksContainer"></div>
+        </div>
+    </div>
+    
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab-main" id="fabMain">⚡</button>
+        <div class="fab-menu" id="fabMenu">
+            <button class="fab-item" data-action="fireworks">🎆</button>
+            <button class="fab-item" data-action="confetti">🎊</button>
+            <button class="fab-item" data-action="achievement">🏆</button>
+            <button class="fab-item" data-action="surprise">🎁</button>
+        </div>
+    </div>
+    
+    <!-- Screen Shake Toggle -->
+    <button class="shake-toggle" id="shakeToggle">📳</button>
+    
+    <!-- Audio (optional) -->
+    <audio id="bgMusic" loop>
+        <source src="celebration.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>
